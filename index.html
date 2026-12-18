@@ -205,13 +205,18 @@ h2 {
   .brand { font-size: 22px; }
   h2 { font-size: 38px; }
   .formats { grid-template-columns: minmax(0, 1fr); }
-  .year { left: 24px; right: 24px; width: auto; bottom: 16px; }
-  .prints { position: static; grid-column: 2; display: none; flex-wrap: wrap; width: auto; gap: 8px; margin-top: 12px; transform: none; opacity: 1; }
+  .year { left: 24px; right: 24px; width: auto; bottom: 16px; padding: 12px 16px; }
+  .year-top { margin-bottom: 8px; }
+  .year-date { font-size: 22px; }
+  .prints { position: static; grid-column: 1 / -1; display: none; flex-wrap: wrap; align-items: flex-start; width: auto; gap: 8px; margin-top: 12px; transform: none; opacity: 1; }
   .js .memory[aria-expanded="true"] + .prints, .js .memory:focus-visible + .prints { display: flex; transform: none; }
-  .prints img { width: calc(50% - 4px); height: auto; aspect-ratio: 3 / 4; border-width: 4px; }
-  .prints img.wide { width: 100%; aspect-ratio: auto; }
+  .prints img { width: calc(50% - 4px); height: auto; aspect-ratio: auto; object-fit: contain; border-width: 4px; }
+  .prints img.wide, .prints img:only-child { width: 100%; }
   .prints img + img { margin-left: 0; }
   .prints img:nth-child(odd), .prints img:nth-child(even) { transform: none; }
+}
+@media (max-width: 400px) {
+  .steps li { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
